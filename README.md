@@ -302,20 +302,9 @@ f4 | f4 | Open Highlighted File (Explorer) | ✅
 alt+home | cmd+up | Jump to Navigation Bar | ✅
 shift+ctrl+c | shift+cmd+c | Copy paths | ✅
 
-### CamelHumps
-
-If you enable the setting `Use "CamelHumps" words` in IntelliJ, commands like ctrl+left will go to the previous hump in camel case words, rather than the start of the word.
-For similar functionality in VS Code, enalbe the config `intellij-idea-keybindings.useCamelHumpsWords` under Settings.
-
-```json
-{
-    "intellij-idea-keybindings.useCamelHumpsWords": true
-}
-```
-
-Note: CamelHumps mode with double-click is not supported.
-
 ### Keymap (use the macOS keybindings on Windows/Linux, or vice versa)
+
+![Keymap setting](images/usage_keymap.png)
 
 By default, the keybindings for the current operating system are used: the `mac` bindings on macOS and the `key` (Windows/Linux) bindings on Windows and Linux. You can force the other style on every platform with the `intellij-idea-keybindings.keymap` setting:
 
@@ -332,6 +321,19 @@ By default, the keybindings for the current operating system are used: the `mac`
 | `windows-linux` | Use the Windows/Linux keybindings (`key`) on macOS as well. `ctrl` and `win` are converted to `cmd` |
 
 Bindings that are identical for `key` and `mac` are unaffected. Bindings that differ only in the base key (e.g. `ctrl+w` vs `alt+up`) are kept as they are, so the selected style decides which one applies.
+
+### CamelHumps
+
+If you enable the setting `Use "CamelHumps" words` in IntelliJ, commands like ctrl+left will go to the previous hump in camel case words, rather than the start of the word.
+For similar functionality in VS Code, enalbe the config `intellij-idea-keybindings.useCamelHumpsWords` under Settings.
+
+```json
+{
+    "intellij-idea-keybindings.useCamelHumpsWords": true
+}
+```
+
+Note: CamelHumps mode with double-click is not supported.
 
 ### How to disable specific key bindings of this extension
 
