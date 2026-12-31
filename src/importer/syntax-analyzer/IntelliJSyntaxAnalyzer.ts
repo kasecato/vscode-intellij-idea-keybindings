@@ -43,6 +43,12 @@ export class IntelliJSyntaxAnalyzer {
         const customs = this.action(vscodeMutable, this.addCustomIntelliJ);
         vscodeMutable = vscodeMutable.concat(customs);
 
+        // explicitly removed custom: drop the defaults that a removed action
+        // would otherwise keep. Runs before the default passes so the removal
+        // entries are the ones alreadyBinded checks can see.
+        const removedCustoms = this.action(vscodeMutable, this.removeCustomIntelliJ, undefined);
+        vscodeMutable = vscodeMutable.concat(removedCustoms);
+
         // set default
         const defaults = this.action(vscodeMutable, undefined, this.addDefaultIntelliJ);
         vscodeMutable = vscodeMutable.concat(defaults);
@@ -133,6 +139,10 @@ export class IntelliJSyntaxAnalyzer {
         intellijDefault: IntelliJKeymapXML,
         intellijCustom: IntelliJKeymapXML
     ): VSCodeKeybinding | undefined => {
+        if (intellijCustom.removed) {
+            // Handled by removeCustomIntelliJ; never bind an empty key.
+            return undefined;
+        }
         const key = this.convertToKey(intellijCustom).key;
         const when = vscodeDefault.when;
         const command = vscodeDefault.command;
@@ -148,6 +158,9 @@ export class IntelliJSyntaxAnalyzer {
         vscodeDefault: VSCodeKeybinding,
         intellijDefault: IntelliJKeymapXML
     ): VSCodeKeybinding | undefined => {
+        if (intellijDefault.removed) {
+            return undefined;
+        }
         const key = this.convertToKey(intellijDefault).key;
         const when = vscodeDefault.when;
         const command = vscodeDefault.command;
@@ -158,6 +171,47 @@ export class IntelliJSyntaxAnalyzer {
         return alreadyBinded ? undefined : new VSCodeKeybindingDefault(command, key, when);
     };
 
+    /**
+     * Removes both the VSCode default and the IntelliJ default of an action
+     * that was explicitly written without a shortcut in the custom keymap.
+     * The IntelliJ default is only emitted when it differs from the VSCode
+     * default, because removing it would otherwise be a duplicate entry.
+     */
+    private removeCustomIntelliJ = (
+        vscodeImmutable: readonly VSCodeKeybinding[],
+        vscodeDefault: VSCodeKeybinding,
+        intellijDefault: IntelliJKeymapXML,
+        intellijCustom: IntelliJKeymapXML
+    ): VSCodeKeybinding | undefined => {
+        if (!intellijCustom.removed) {
+            return undefined;
+        }
+        const vscodeKey = vscodeDefault.key;
+        if (vscodeKey) {
+            const removedCommand = `${IntelliJSyntaxAnalyzer.REMOVE_KEYBINDING}${vscodeDefault.command}`;
+            const alreadyBinded = vscodeImmutable.some(
+                keybinding => keybinding.key === vscodeKey && keybinding.command.endsWith(vscodeDefault.command)
+            );
+            if (!alreadyBinded) {
+                return new VSCodeKeybindingDefault(removedCommand, vscodeKey, vscodeDefault.when);
+            }
+        }
+        if (intellijDefault.removed) {
+            // The IntelliJ default has no key to remove either.
+            return undefined;
+        }
+        const intellijKey = this.convertToKey(intellijDefault).key;
+        if (!intellijKey || intellijKey === vscodeKey) {
+            // Nothing extra to remove, or already removed above.
+            return undefined;
+        }
+        const removedCommand = `${IntelliJSyntaxAnalyzer.REMOVE_KEYBINDING}${vscodeDefault.command}`;
+        const alreadyBinded = vscodeImmutable.some(
+            keybinding => keybinding.key === intellijKey && keybinding.command.endsWith(vscodeDefault.command)
+        );
+        return alreadyBinded ? undefined : new VSCodeKeybindingDefault(removedCommand, intellijKey);
+    };
+
     private removeDefaultVSCode = (
         vscodeImmutable: readonly VSCodeKeybinding[],
         vscodeDefault: VSCodeKeybinding,
@@ -165,6 +219,10 @@ export class IntelliJSyntaxAnalyzer {
         intellijCustom: IntelliJKeymapXML | undefined = undefined
     ): VSCodeKeybinding | undefined => {
         const key = vscodeDefault.key;
+        if (!key) {
+            // A VSCode default without a key has nothing to remove.
+            return undefined;
+        }
         const command = vscodeDefault.command;
 
         const alreadyBinded = vscodeImmutable.some(
@@ -184,7 +242,14 @@ export class IntelliJSyntaxAnalyzer {
         intellijDefault: IntelliJKeymapXML,
         intellijCustom: IntelliJKeymapXML | undefined = undefined
     ): VSCodeKeybinding | undefined => {
+        if (intellijDefault.removed) {
+            // An IntelliJ default without a key has nothing to remove.
+            return undefined;
+        }
         const key = this.convertToKey(intellijDefault).key;
+        if (!key) {
+            return undefined;
+        }
         const command = vscodeDefault.command;
 
         const alreadyBinded = vscodeImmutable.some(

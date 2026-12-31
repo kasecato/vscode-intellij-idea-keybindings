@@ -7,10 +7,12 @@ export class IntelliJKeymapXML implements IntelliJKeymap {
     actionId: string;
     first: string;
     second?: string;
+    removed?: boolean;
 
-    constructor(actionId: string, first: string, second?: string) {
+    constructor(actionId: string, first: string, second?: string, removed?: boolean) {
         this.actionId = actionId;
         this.first = first;
         this.second = second;
+        this.removed = removed;
     }
 }

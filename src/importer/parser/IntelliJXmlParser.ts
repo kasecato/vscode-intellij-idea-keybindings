@@ -40,18 +40,34 @@ export class IntelliJXMLParser {
             const actionIdAttr = actionElements[actionIndex]['@_id'];
             const keystorkeElements = actionElements[actionIndex]['keyboard-shortcut'];
 
-            if (keystorkeElements instanceof Array) {
-                keystorkeElements.forEach((keyboardShortcutElement: any) => {
-                    const firstKeystrokeAttr = keyboardShortcutElement['@_first-keystroke'];
-                    const secondKeystrokeAttr = keyboardShortcutElement['@_second-keystroke'];
-                    const intellijKeymapXml = new IntelliJKeymapXML(
-                        actionIdAttr,
-                        firstKeystrokeAttr,
-                        secondKeystrokeAttr
-                    );
-                    intellijKeymaps.push(intellijKeymapXml);
-                });
+            const keyboardShortcuts = keystorkeElements instanceof Array ? keystorkeElements : [];
+            const hasShortcut = keyboardShortcuts.some(
+                (keyboardShortcutElement: any) =>
+                    typeof keyboardShortcutElement?.['@_first-keystroke'] === 'string' &&
+                    keyboardShortcutElement['@_first-keystroke'].length > 0
+            );
+            if (!hasShortcut) {
+                // An <action> written without any keyboard shortcut (e.g.
+                // `<action id="QuickChangeScheme" />`) explicitly removes the
+                // shortcut instead of leaving it unconfigured. Keep it as a
+                // removal marker so the analyzer can drop the default key.
+                intellijKeymaps.push(new IntelliJKeymapXML(actionIdAttr, '', undefined, true));
+                continue;
             }
+
+            keyboardShortcuts.forEach((keyboardShortcutElement: any) => {
+                const firstKeystrokeAttr = keyboardShortcutElement['@_first-keystroke'];
+                const secondKeystrokeAttr = keyboardShortcutElement['@_second-keystroke'];
+                if (typeof firstKeystrokeAttr !== 'string' || firstKeystrokeAttr.length === 0) {
+                    return;
+                }
+                const intellijKeymapXml = new IntelliJKeymapXML(
+                    actionIdAttr,
+                    firstKeystrokeAttr,
+                    secondKeystrokeAttr
+                );
+                intellijKeymaps.push(intellijKeymapXml);
+            });
         }
         return intellijKeymaps;
     }
