@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* bug fix - Explicitly removed keybindings in IntelliJ XML (e.g. `<action id="QuickChangeScheme" />`) are now converted to removal entries (`-workbench.action.selectTheme`) instead of falling back to the default keybinding. See [#386](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/386)
 * enhancement - Add Next/Previous Project Window keybindings. See [#416](https://github.com/kasecato/vscode-intellij-idea-keybindings/pull/416)
 * Upgrade libraries
 * enhancement - Remap `workbench.action.quickInputBack` to `ctrl+alt+left` (mac: `cmd+[`) when `inQuickOpen`. See [#403](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/403)
