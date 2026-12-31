@@ -165,7 +165,6 @@ ctrl+g | cmd+l | Go to line | ✅
 ctrl+e | cmd+e | Recent files popup | ✅
 ctrl+alt+left | cmd+alt+left | Navigate back | ✅
 N/A | cmd+[ | Navigate back | ✅
-ctrl+alt+left | cmd+[ | Navigate back (in Quick Open) | ✅
 ctrl+alt+right | cmd+alt+right | Navigate forward | ✅
 N/A | cmd+] | Navigate forward | ✅
 ctrl+shift+backspace | cmd+shift+backspace | Navigate to last edit location | ✅
@@ -302,6 +301,26 @@ enter | enter | Open Highlighted File (Explorer) | ✅
 f4 | f4 | Open Highlighted File (Explorer) | ✅
 alt+home | cmd+up | Jump to Navigation Bar | ✅
 shift+ctrl+c | shift+cmd+c | Copy paths | ✅
+
+### Keymap (use the macOS keybindings on Windows/Linux, or vice versa)
+
+![Keymap setting](images/usage_keymap.png)
+
+By default, the keybindings for the current operating system are used: the `mac` bindings on macOS and the `key` (Windows/Linux) bindings on Windows and Linux. You can force the other style on every platform with the `intellij-idea-keybindings.keymap` setting:
+
+```json
+{
+    "intellij-idea-keybindings.keymap": "auto"
+}
+```
+
+| Value | Behavior |
+| --- | --- |
+| `auto` (default) | Follow the operating system |
+| `mac` | Use the macOS keybindings (`mac`) on Windows and Linux as well. `cmd` is converted to `ctrl` (and to `win` when `ctrl` is already present, e.g. `ctrl+cmd+g` becomes `ctrl+win+g`) |
+| `windows-linux` | Use the Windows/Linux keybindings (`key`) on macOS as well. `ctrl` and `win` are converted to `cmd` |
+
+Bindings that are identical for `key` and `mac` are unaffected. Bindings that differ only in the base key (e.g. `ctrl+w` vs `alt+up`) are kept as they are, so the selected style decides which one applies.
 
 ### CamelHumps
 

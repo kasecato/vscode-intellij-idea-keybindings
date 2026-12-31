@@ -85,6 +85,21 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Use \"CamelHumps\" words"
+                },
+                "intellij-idea-keybindings.keymap": {
+                    "type": "string",
+                    "enum": [
+                        "auto",
+                        "mac",
+                        "windows-linux"
+                    ],
+                    "enumItemDescriptions": [
+                        "Follow the operating system (default)",
+                        "Use macOS keybindings (\"mac\") on all platforms",
+                        "Use Windows/Linux keybindings (\"key\") on all platforms"
+                    ],
+                    "default": "auto",
+                    "description": "Which keybinding style to use. With \"auto\", the keybindings for the current operating system are used. Select \"mac\" to use the macOS keybindings (\"mac\") on Windows and Linux, or \"windows-linux\" to use the Windows/Linux keybindings (\"key\") on macOS."
                 }
             }
         },
@@ -172,9 +187,16 @@
             },
             {
                 "key": "ctrl+q",
+                "mac": "cmd+q",
+                "command": "editor.action.showHover",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Quick documentation lookup"
+            },
+            {
+                "key": "ctrl+j",
                 "mac": "ctrl+j",
                 "command": "editor.action.showHover",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Quick documentation lookup"
             },
             {
@@ -212,16 +234,30 @@
             },
             {
                 "key": "alt+insert",
+                "mac": "alt+insert",
+                "command": "editor.action.sourceAction",
+                "when": "(editorHasCodeActionsProvider && editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Generate code... (Getters, Setters, Constructors, hashCode/equals, toString)"
+            },
+            {
+                "key": "ctrl+n",
                 "mac": "cmd+n",
                 "command": "editor.action.sourceAction",
-                "when": "editorHasCodeActionsProvider && editorTextFocus && !editorReadonly",
+                "when": "(editorHasCodeActionsProvider && editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Generate code... (Getters, Setters, Constructors, hashCode/equals, toString)"
             },
             {
                 "key": "alt+insert",
+                "mac": "alt+insert",
+                "command": "workbench.action.files.newUntitledFile",
+                "when": "((!editorHasCodeActionsProvider && editorTextFocus) || !editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "New..."
+            },
+            {
+                "key": "ctrl+n",
                 "mac": "cmd+n",
                 "command": "workbench.action.files.newUntitledFile",
-                "when": "(!editorHasCodeActionsProvider && editorTextFocus) || !editorTextFocus",
+                "when": "((!editorHasCodeActionsProvider && editorTextFocus) || !editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "New..."
             },
             {
@@ -275,23 +311,44 @@
             },
             {
                 "key": "ctrl+shift+/",
+                "mac": "cmd+shift+/",
+                "command": "editor.action.blockComment",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Comment/uncomment with block comment"
+            },
+            {
+                "key": "ctrl+alt+/",
                 "mac": "cmd+alt+/",
                 "command": "editor.action.blockComment",
-                "when": "editorTextFocus && !editorReadonly",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Comment/uncomment with block comment"
             },
             {
                 "key": "ctrl+shift+numpad_divide",
+                "mac": "cmd+shift+numpad_divide",
+                "command": "editor.action.blockComment",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Comment/uncomment with block comment"
+            },
+            {
+                "key": "ctrl+alt+numpad_divide",
                 "mac": "cmd+alt+numpad_divide",
                 "command": "editor.action.blockComment",
-                "when": "editorTextFocus && !editorReadonly",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Comment/uncomment with block comment"
             },
             {
                 "key": "ctrl+w",
+                "mac": "cmd+w",
+                "command": "editor.action.smartSelect.grow",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Select successively increasing code blocks"
+            },
+            {
+                "key": "alt+up",
                 "mac": "alt+up",
                 "command": "editor.action.smartSelect.grow",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Select successively increasing code blocks"
             },
             {
@@ -302,9 +359,16 @@
             },
             {
                 "key": "ctrl+shift+w",
+                "mac": "cmd+shift+w",
+                "command": "editor.action.smartSelect.shrink",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Decrease current selection to previous state"
+            },
+            {
+                "key": "alt+down",
                 "mac": "alt+down",
                 "command": "editor.action.smartSelect.shrink",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Decrease current selection to previous state"
             },
             {
@@ -416,9 +480,16 @@
             },
             {
                 "key": "shift+delete",
+                "mac": "shift+delete",
+                "command": "editor.action.clipboardCutAction",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Cut current line or selected block to clipboard"
+            },
+            {
+                "key": "ctrl+delete",
                 "mac": "cmd+delete",
                 "command": "editor.action.clipboardCutAction",
-                "when": "editorTextFocus && !editorReadonly",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Cut current line or selected block to clipboard"
             },
             /*
@@ -465,9 +536,16 @@
             },
             {
                 "key": "ctrl+y",
+                "mac": "cmd+y",
+                "command": "editor.action.deleteLines",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Delete line at caret"
+            },
+            {
+                "key": "ctrl+backspace",
                 "mac": "cmd+backspace",
                 "command": "editor.action.deleteLines",
-                "when": "editorTextFocus && !editorReadonly",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Delete line at caret"
             },
             {
@@ -537,86 +615,170 @@
 */
             {
                 "key": "ctrl+right",
+                "mac": "cmd+right",
+                "command": "cursorWordRight",
+                "when": "(editorTextFocus && !inlineSuggestionVisible && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Cursor to word end"
+            },
+            {
+                "key": "alt+right",
                 "mac": "alt+right",
                 "command": "cursorWordRight",
-                "when": "editorTextFocus && !inlineSuggestionVisible && !config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !inlineSuggestionVisible && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Cursor to word end"
             },
             {
                 "key": "ctrl+right",
+                "mac": "cmd+right",
+                "command": "cursorWordPartRight",
+                "when": "(editorTextFocus && !inlineSuggestionVisible && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Cursor to hump end"
+            },
+            {
+                "key": "alt+right",
                 "mac": "alt+right",
                 "command": "cursorWordPartRight",
-                "when": "editorTextFocus && !inlineSuggestionVisible && config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !inlineSuggestionVisible && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Cursor to hump end"
             },
             {
                 "key": "ctrl+left",
+                "mac": "cmd+left",
+                "command": "cursorWordLeft",
+                "when": "(editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Cursor to word start"
+            },
+            {
+                "key": "alt+left",
                 "mac": "alt+left",
                 "command": "cursorWordLeft",
-                "when": "editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Cursor to word start"
             },
             {
                 "key": "ctrl+left",
+                "mac": "cmd+left",
+                "command": "cursorWordPartStartLeft",
+                "when": "(editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Cursor to hump start"
+            },
+            {
+                "key": "alt+left",
                 "mac": "alt+left",
                 "command": "cursorWordPartStartLeft",
-                "when": "editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Cursor to hump start"
             },
             {
                 "key": "ctrl+shift+right",
+                "mac": "cmd+shift+right",
+                "command": "cursorWordRightSelect",
+                "when": "(editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Select to word end"
+            },
+            {
+                "key": "alt+shift+right",
                 "mac": "alt+shift+right",
                 "command": "cursorWordRightSelect",
-                "when": "editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Select to word end"
             },
             {
                 "key": "ctrl+shift+right",
+                "mac": "cmd+shift+right",
+                "command": "cursorWordPartRightSelect",
+                "when": "(editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Select to hump end"
+            },
+            {
+                "key": "alt+shift+right",
                 "mac": "alt+shift+right",
                 "command": "cursorWordPartRightSelect",
-                "when": "editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Select to hump end"
             },
             {
                 "key": "ctrl+shift+left",
+                "mac": "cmd+shift+left",
+                "command": "cursorWordLeftSelect",
+                "when": "(editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Select to word start"
+            },
+            {
+                "key": "alt+shift+left",
                 "mac": "alt+shift+left",
                 "command": "cursorWordLeftSelect",
-                "when": "editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Select to word start"
             },
             {
                 "key": "ctrl+shift+left",
+                "mac": "cmd+shift+left",
+                "command": "cursorWordPartStartLeftSelect",
+                "when": "(editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Select to hump start"
+            },
+            {
+                "key": "alt+shift+left",
                 "mac": "alt+shift+left",
                 "command": "cursorWordPartStartLeftSelect",
-                "when": "editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Select to hump start"
             },
             {
                 "key": "ctrl+delete",
+                "mac": "cmd+delete",
+                "command": "deleteWordRight",
+                "when": "(editorTextFocus && !editorReadonly && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Delete to word end"
+            },
+            {
+                "key": "alt+delete",
                 "mac": "alt+delete",
                 "command": "deleteWordRight",
-                "when": "editorTextFocus && !editorReadonly && !config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !editorReadonly && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Delete to word end"
             },
             {
                 "key": "ctrl+delete",
+                "mac": "cmd+delete",
+                "command": "deleteWordPartRight",
+                "when": "(editorTextFocus && !editorReadonly && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Delete to hump end"
+            },
+            {
+                "key": "alt+delete",
                 "mac": "alt+delete",
                 "command": "deleteWordPartRight",
-                "when": "editorTextFocus && !editorReadonly && config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !editorReadonly && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Delete to hump end"
             },
             {
                 "key": "ctrl+backspace",
+                "mac": "cmd+backspace",
+                "command": "deleteWordLeft",
+                "when": "(editorTextFocus && !editorReadonly && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Delete to word start"
+            },
+            {
+                "key": "alt+backspace",
                 "mac": "alt+backspace",
                 "command": "deleteWordLeft",
-                "when": "editorTextFocus && !editorReadonly && !config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !editorReadonly && !config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Delete to word start"
             },
             {
                 "key": "ctrl+backspace",
+                "mac": "cmd+backspace",
+                "command": "deleteWordPartLeft",
+                "when": "(editorTextFocus && !editorReadonly && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Delete to hump start"
+            },
+            {
+                "key": "alt+backspace",
                 "mac": "alt+backspace",
                 "command": "deleteWordPartLeft",
-                "when": "editorTextFocus && !editorReadonly && config.intellij-idea-keybindings.useCamelHumpsWords",
+                "when": "(editorTextFocus && !editorReadonly && config.intellij-idea-keybindings.useCamelHumpsWords) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Delete to hump start"
             },
             {
@@ -712,22 +874,44 @@
             },
             {
                 "key": "ctrl+f4",
+                "mac": "cmd+f4",
+                "command": "workbench.action.closeActiveEditor",
+                "intellij": "Close active editor tab",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+w",
                 "mac": "cmd+w",
                 "command": "workbench.action.closeActiveEditor",
-                "intellij": "Close active editor tab"
+                "intellij": "Close active editor tab",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "alt+j",
+                "mac": "alt+j",
+                "command": "editor.action.addSelectionToNextFindMatch",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Add selection for Next Occurrence"
+            },
+            {
+                "key": "ctrl+g",
                 "mac": "ctrl+g",
                 "command": "editor.action.addSelectionToNextFindMatch",
-                "when": "editorFocus",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Add selection for Next Occurrence"
             },
             {
                 "key": "alt+shift+j",
+                "mac": "alt+shift+j",
+                "command": "cursorUndo",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Unselect Occurrence"
+            },
+            {
+                "key": "ctrl+shift+g",
                 "mac": "ctrl+shift+g",
                 "command": "cursorUndo",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Unselect Occurrence"
             },
             {
@@ -753,22 +937,44 @@
             },
             {
                 "key": "shift+alt+insert",
+                "mac": "shift+alt+insert",
+                "command": "editor.action.toggleColumnSelection",
+                "intellij": "Column Selection Mode",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "shift+ctrl+8",
                 "mac": "shift+cmd+8",
                 "command": "editor.action.toggleColumnSelection",
-                "intellij": "Column Selection Mode"
+                "intellij": "Column Selection Mode",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "shift+alt+.",
+                "mac": "shift+alt+.",
+                "command": "editor.action.fontZoomIn",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Increase Font Size in All Editors"
+            },
+            {
+                "key": "shift+ctrl+.",
                 "mac": "shift+ctrl+.",
                 "command": "editor.action.fontZoomIn",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Increase Font Size in All Editors"
             },
             {
                 "key": "shift+alt+,",
+                "mac": "shift+alt+,",
+                "command": "editor.action.fontZoomOut",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Decrease Font Size in All Editors"
+            },
+            {
+                "key": "shift+ctrl+,",
                 "mac": "shift+ctrl+,",
                 "command": "editor.action.fontZoomOut",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Decrease Font Size in All Editors"
             },
             /*---------------------------------------------------------------*\
@@ -790,16 +996,30 @@
 */
             {
                 "key": "f3",
+                "mac": "f3",
+                "command": "editor.action.nextMatchFindAction",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Find next"
+            },
+            {
+                "key": "ctrl+g",
                 "mac": "cmd+g",
                 "command": "editor.action.nextMatchFindAction",
-                "when": "editorFocus",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Find next"
             },
             {
                 "key": "shift+f3",
+                "mac": "shift+f3",
+                "command": "editor.action.previousMatchFindAction",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Find previous"
+            },
+            {
+                "key": "ctrl+shift+g",
                 "mac": "cmd+shift+g",
                 "command": "editor.action.previousMatchFindAction",
-                "when": "editorFocus",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Find previous"
             },
             {
@@ -928,16 +1148,31 @@
 */
             {
                 "key": "alt+shift+f10",
+                "mac": "alt+shift+f10",
+                "command": "workbench.action.tasks.runTask",
+                "when": "(taskCommandsRegistered && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Select configuration and run"
+            },
+            {
+                "key": "ctrl+alt+r",
                 "mac": "ctrl+alt+r",
                 "command": "workbench.action.tasks.runTask",
-                "when": "taskCommandsRegistered && !terminalFocus",
+                "when": "(taskCommandsRegistered && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Select configuration and run"
             },
             {
                 "key": "alt+shift+f9",
+                "mac": "alt+shift+f9",
+                "command": "workbench.view.debug",
+                "intellij": "Select configuration and debug",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+alt+d",
                 "mac": "ctrl+alt+d",
                 "command": "workbench.view.debug",
-                "intellij": "Select configuration and debug"
+                "intellij": "Select configuration and debug",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl ctrl",
@@ -948,16 +1183,30 @@
             },
             {
                 "key": "shift+f10",
+                "mac": "shift+f10",
+                "command": "workbench.action.tasks.reRunTask",
+                "when": "(taskCommandsRegistered && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Run"
+            },
+            {
+                "key": "ctrl+r",
                 "mac": "ctrl+r",
                 "command": "workbench.action.tasks.reRunTask",
-                "when": "taskCommandsRegistered && !terminalFocus",
+                "when": "(taskCommandsRegistered && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Run"
             },
             {
                 "key": "shift+f9",
+                "mac": "shift+f9",
+                "command": "workbench.action.debug.run",
+                "when": "(debuggersAvailable && !inDebugMode && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Debug"
+            },
+            {
+                "key": "ctrl+d",
                 "mac": "ctrl+d",
                 "command": "workbench.action.debug.run",
-                "when": "debuggersAvailable && !inDebugMode && !terminalFocus",
+                "when": "(debuggersAvailable && !inDebugMode && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Debug"
             },
             /*
@@ -1042,9 +1291,16 @@
             },
             {
                 "key": "f9",
+                "mac": "f9",
+                "command": "workbench.action.debug.continue",
+                "when": "(inDebugMode) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Resume program"
+            },
+            {
+                "key": "ctrl+alt+r",
                 "mac": "cmd+alt+r",
                 "command": "workbench.action.debug.continue",
-                "when": "inDebugMode",
+                "when": "(inDebugMode) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Resume program"
             },
             {
@@ -1065,28 +1321,58 @@
             \*---------------------------------------------------------------*/
             {
                 "key": "ctrl+n",
+                "mac": "cmd+n",
+                "command": "workbench.action.showAllSymbols",
+                "intellij": "Go to class",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+o",
                 "mac": "cmd+o",
                 "command": "workbench.action.showAllSymbols",
-                "intellij": "Go to class"
+                "intellij": "Go to class",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+shift+n",
+                "mac": "cmd+shift+n",
+                "command": "workbench.action.quickOpen",
+                "intellij": "Go to file",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+shift+o",
                 "mac": "cmd+shift+o",
                 "command": "workbench.action.quickOpen",
-                "intellij": "Go to file"
+                "intellij": "Go to file",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+alt+shift+n",
+                "mac": "cmd+alt+shift+n",
+                "command": "workbench.action.gotoSymbol",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Go to symbol"
+            },
+            {
+                "key": "ctrl+alt+o",
                 "mac": "cmd+alt+o",
                 "command": "workbench.action.gotoSymbol",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Go to symbol"
             },
             {
                 "key": "alt+left",
+                "mac": "alt+left",
+                "command": "workbench.action.previousEditor",
+                "when": "(!terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Go to previous editor tab"
+            },
+            {
+                "key": "ctrl+left",
                 "mac": "ctrl+left",
                 "command": "workbench.action.previousEditor",
-                "when": "!terminalFocus",
+                "when": "(!terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Go to previous editor tab"
             },
             {
@@ -1098,9 +1384,16 @@
             },
             {
                 "key": "alt+right",
+                "mac": "alt+right",
+                "command": "workbench.action.nextEditor",
+                "when": "(!terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Go to next editor tab"
+            },
+            {
+                "key": "ctrl+right",
                 "mac": "ctrl+right",
                 "command": "workbench.action.nextEditor",
-                "when": "!terminalFocus",
+                "when": "(!terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Go to next editor tab"
             },
             {
@@ -1179,9 +1472,17 @@
             },
             {
                 "key": "ctrl+g",
+                "mac": "cmd+g",
+                "command": "workbench.action.gotoLine",
+                "intellij": "Go to line",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+l",
                 "mac": "cmd+l",
                 "command": "workbench.action.gotoLine",
-                "intellij": "Go to line"
+                "intellij": "Go to line",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+e",
@@ -1209,9 +1510,15 @@
             },
             {
                 "key": "ctrl+alt+left",
+                "mac": "cmd+alt+left",
+                "command": "workbench.action.quickInputBack",
+                "when": "(inQuickOpen) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+[",
                 "mac": "cmd+[",
                 "command": "workbench.action.quickInputBack",
-                "when": "inQuickOpen"
+                "when": "(inQuickOpen) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+alt+left",
@@ -1290,9 +1597,17 @@
             },
             {
                 "key": "ctrl+shift+i",
+                "mac": "cmd+shift+i",
+                "command": "editor.action.previewDeclaration",
+                "intellij": "Open quick definition lookup",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "alt+space",
                 "mac": "alt+space",
                 "command": "editor.action.previewDeclaration",
-                "intellij": "Open quick definition lookup"
+                "intellij": "Open quick definition lookup",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "",
@@ -1364,9 +1679,17 @@
 */
             {
                 "key": "alt+7",
+                "mac": "alt+7",
+                "command": "outline.focus",
+                "intellij": "Structure",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+7",
                 "mac": "cmd+7",
                 "command": "outline.focus",
-                "intellij": "Structure"
+                "intellij": "Structure",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+f12",
@@ -1427,23 +1750,44 @@
             },
             {
                 "key": "ctrl+enter",
+                "mac": "cmd+enter",
+                "command": "editor.action.goToDeclaration",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "View source"
+            },
+            {
+                "key": "ctrl+down",
                 "mac": "cmd+down",
                 "command": "editor.action.goToDeclaration",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "View source"
             },
             {
                 "key": "shift+ctrl+down",
+                "mac": "shift+cmd+down",
+                "command": "editor.action.moveLinesDownAction",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Move Statement Down"
+            },
+            {
+                "key": "shift+alt+down",
                 "mac": "shift+alt+down",
                 "command": "editor.action.moveLinesDownAction",
-                "when": "editorTextFocus && !editorReadonly",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Move Statement Down"
             },
             {
                 "key": "shift+ctrl+up",
+                "mac": "shift+cmd+up",
+                "command": "editor.action.moveLinesUpAction",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Move Statement Up"
+            },
+            {
+                "key": "shift+alt+up",
                 "mac": "shift+alt+up",
                 "command": "editor.action.moveLinesUpAction",
-                "when": "editorTextFocus && !editorReadonly",
+                "when": "(editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Move Statement Up"
             },
             /*
@@ -1515,9 +1859,16 @@
             },
             {
                 "key": "ctrl+home",
+                "mac": "cmd+home",
+                "command": "notebook.focusTop",
+                "when": "(notebookEditorFocused && !inputFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "notebook": "To keep Notebook key bindings"
+            },
+            {
+                "key": "ctrl+up",
                 "mac": "cmd+up",
                 "command": "notebook.focusTop",
-                "when": "notebookEditorFocused && !inputFocus",
+                "when": "(notebookEditorFocused && !inputFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "notebook": "To keep Notebook key bindings"
             },
             {
@@ -1529,16 +1880,30 @@
             },
             {
                 "key": "ctrl+shift+m",
+                "mac": "cmd+shift+m",
+                "command": "editor.action.jumpToBracket",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Move Caret to Matching Brace"
+            },
+            {
+                "key": "ctrl+m",
                 "mac": "ctrl+m",
                 "command": "editor.action.jumpToBracket",
-                "when": "editorTextFocus",
+                "when": "(editorTextFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Move Caret to Matching Brace"
             },
             {
                 "key": "ctrl+end",
+                "mac": "cmd+end",
+                "command": "notebook.focusBottom",
+                "when": "(notebookEditorFocused && !inputFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "notebook": "To keep Notebook key bindings"
+            },
+            {
+                "key": "ctrl+down",
                 "mac": "cmd+down",
                 "command": "notebook.focusBottom",
-                "when": "notebookEditorFocused && !inputFocus",
+                "when": "(notebookEditorFocused && !inputFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "notebook": "To keep Notebook key bindings"
             },
             {
@@ -1563,9 +1928,16 @@
 */
             {
                 "key": "ctrl+alt+shift+t",
+                "mac": "cmd+alt+shift+t",
+                "command": "editor.action.refactor",
+                "when": "(editorHasCodeActionsProvider && editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Refactor This..."
+            },
+            {
+                "key": "ctrl+t",
                 "mac": "ctrl+t",
                 "command": "editor.action.refactor",
-                "when": "editorHasCodeActionsProvider && editorTextFocus && !editorReadonly",
+                "when": "(editorHasCodeActionsProvider && editorTextFocus && !editorReadonly) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Refactor This..."
             },
             {
@@ -1697,16 +2069,30 @@
             },
             {
                 "key": "ctrl+alt+k",
+                "mac": "cmd+alt+k",
+                "command": "git.commitAll",
+                "when": "(!inDebugMode && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Commit project to VCS"
+            },
+            {
+                "key": "ctrl+k",
                 "mac": "cmd+k",
                 "command": "git.commitAll",
-                "when": "!inDebugMode && !terminalFocus",
+                "when": "(!inDebugMode && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Commit project to VCS"
             },
             {
                 "key": "ctrl+shift+k",
+                "mac": "cmd+shift+k",
+                "command": "git.pushTo",
+                "when": "(!inDebugMode && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Push commits to VCS"
+            },
+            {
+                "key": "ctrl+alt+k",
                 "mac": "cmd+alt+k",
                 "command": "git.pushTo",
-                "when": "!inDebugMode && !terminalFocus",
+                "when": "(!inDebugMode && !terminalFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Push commits to VCS"
             },
             {
@@ -1764,126 +2150,254 @@
             \*---------------------------------------------------------------*/
             {
                 "key": "alt+0",
+                "mac": "alt+0",
+                "command": "workbench.actions.view.problems",
+                "intellij": "Activate Messages window (Problems)",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+0",
                 "mac": "cmd+0",
                 "command": "workbench.actions.view.problems",
-                "intellij": "Activate Messages window (Problems)"
+                "intellij": "Activate Messages window (Problems)",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "alt+numpad0",
+                "mac": "alt+numpad0",
+                "command": "workbench.actions.view.problems",
+                "intellij": "Activate Messages window (Problems)",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+numpad0",
                 "mac": "cmd+numpad0",
                 "command": "workbench.actions.view.problems",
-                "intellij": "Activate Messages window (Problems)"
+                "intellij": "Activate Messages window (Problems)",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "alt+1",
+                "mac": "alt+1",
+                "command": "workbench.view.explorer",
+                "when": "(!explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Explorer)"
+            },
+            {
+                "key": "ctrl+1",
                 "mac": "cmd+1",
                 "command": "workbench.view.explorer",
-                "when": "!explorerViewletFocus",
+                "when": "(!explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Explorer)"
             },
             {
                 "key": "alt+numpad1",
+                "mac": "alt+numpad1",
+                "command": "workbench.view.explorer",
+                "when": "(!explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Explorer)"
+            },
+            {
+                "key": "ctrl+numpad1",
                 "mac": "cmd+numpad1",
                 "command": "workbench.view.explorer",
-                "when": "!explorerViewletFocus",
+                "when": "(!explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Explorer)"
             },
             {
                 "key": "alt+1",
+                "mac": "alt+1",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Explorer)"
+            },
+            {
+                "key": "ctrl+1",
                 "mac": "cmd+1",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "explorerViewletFocus",
+                "when": "(explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Explorer)"
             },
             {
                 "key": "alt+numpad1",
+                "mac": "alt+numpad1",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Explorer)"
+            },
+            {
+                "key": "ctrl+numpad1",
                 "mac": "cmd+numpad1",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "explorerViewletFocus",
+                "when": "(explorerViewletFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Explorer)"
             },
             {
                 "key": "alt+3",
+                "mac": "alt+3",
+                "command": "workbench.view.search",
+                "when": "(!searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Search)"
+            },
+            {
+                "key": "ctrl+3",
                 "mac": "cmd+3",
                 "command": "workbench.view.search",
-                "when": "!searchViewletVisible",
+                "when": "(!searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Search)"
             },
             {
                 "key": "alt+numpad3",
+                "mac": "alt+numpad3",
+                "command": "workbench.view.search",
+                "when": "(!searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Search)"
+            },
+            {
+                "key": "ctrl+numpad3",
                 "mac": "cmd+numpad3",
                 "command": "workbench.view.search",
-                "when": "!searchViewletVisible",
+                "when": "(!searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Search)"
             },
             {
                 "key": "alt+3",
+                "mac": "alt+3",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Search)"
+            },
+            {
+                "key": "ctrl+3",
                 "mac": "cmd+3",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "searchViewletVisible",
+                "when": "(searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Search)"
             },
             {
                 "key": "alt+numpad3",
+                "mac": "alt+numpad3",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Search)"
+            },
+            {
+                "key": "ctrl+numpad3",
                 "mac": "cmd+numpad3",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "searchViewletVisible",
+                "when": "(searchViewletVisible) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Search)"
             },
             {
                 "key": "alt+5",
+                "mac": "alt+5",
+                "command": "workbench.view.debug",
+                "when": "(activeViewlet != 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Debug)"
+            },
+            {
+                "key": "ctrl+5",
                 "mac": "cmd+5",
                 "command": "workbench.view.debug",
-                "when": "activeViewlet != 'workbench.view.debug'",
+                "when": "(activeViewlet != 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Debug)"
             },
             {
                 "key": "alt+numpad5",
+                "mac": "alt+numpad5",
+                "command": "workbench.view.debug",
+                "when": "(activeViewlet != 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Debug)"
+            },
+            {
+                "key": "ctrl+numpad5",
                 "mac": "cmd+numpad5",
                 "command": "workbench.view.debug",
-                "when": "activeViewlet != 'workbench.view.debug'",
+                "when": "(activeViewlet != 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Debug)"
             },
             {
                 "key": "alt+5",
+                "mac": "alt+5",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(activeViewlet == 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Debug)"
+            },
+            {
+                "key": "ctrl+5",
                 "mac": "cmd+5",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "activeViewlet == 'workbench.view.debug'",
+                "when": "(activeViewlet == 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Debug)"
             },
             {
                 "key": "alt+numpad5",
+                "mac": "alt+numpad5",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(activeViewlet == 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Debug)"
+            },
+            {
+                "key": "ctrl+numpad5",
                 "mac": "cmd+numpad5",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "activeViewlet == 'workbench.view.debug'",
+                "when": "(activeViewlet == 'workbench.view.debug') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Debug)"
             },
             {
                 "key": "alt+9",
+                "mac": "alt+9",
+                "command": "workbench.view.scm",
+                "when": "(activeViewlet != 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Git)"
+            },
+            {
+                "key": "ctrl+9",
                 "mac": "cmd+9",
                 "command": "workbench.view.scm",
-                "when": "activeViewlet != 'workbench.view.scm'",
+                "when": "(activeViewlet != 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Git)"
             },
             {
                 "key": "alt+numpad9",
+                "mac": "alt+numpad9",
+                "command": "workbench.view.scm",
+                "when": "(activeViewlet != 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Open corresponding tool window (Git)"
+            },
+            {
+                "key": "ctrl+numpad9",
                 "mac": "cmd+numpad9",
                 "command": "workbench.view.scm",
-                "when": "activeViewlet != 'workbench.view.scm'",
+                "when": "(activeViewlet != 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Open corresponding tool window (Git)"
             },
             {
                 "key": "alt+9",
+                "mac": "alt+9",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(activeViewlet == 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Git)"
+            },
+            {
+                "key": "ctrl+9",
                 "mac": "cmd+9",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "activeViewlet == 'workbench.view.scm'",
+                "when": "(activeViewlet == 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Git)"
             },
             {
                 "key": "alt+numpad9",
+                "mac": "alt+numpad9",
+                "command": "workbench.action.toggleSidebarVisibility",
+                "when": "(activeViewlet == 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Close corresponding tool window (Git)"
+            },
+            {
+                "key": "ctrl+numpad9",
                 "mac": "cmd+numpad9",
                 "command": "workbench.action.toggleSidebarVisibility",
-                "when": "activeViewlet == 'workbench.view.scm'",
+                "when": "(activeViewlet == 'workbench.view.scm') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Close corresponding tool window (Git)"
             },
             {
@@ -1941,27 +2455,59 @@
             },
             {
                 "key": "ctrl+alt+s",
+                "mac": "cmd+alt+s",
+                "command": "workbench.action.openGlobalSettings",
+                "intellij": "Open Settings dialog",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+,",
                 "mac": "cmd+,",
                 "command": "workbench.action.openGlobalSettings",
-                "intellij": "Open Settings dialog"
+                "intellij": "Open Settings dialog",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+alt+s",
+                "mac": "cmd+alt+s",
+                "command": "workbench.action.openGlobalSettings",
+                "intellij": "Open Settings dialog",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+numpad_separator",
                 "mac": "cmd+numpad_separator",
                 "command": "workbench.action.openGlobalSettings",
-                "intellij": "Open Settings dialog"
+                "intellij": "Open Settings dialog",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+alt+shift+s",
+                "mac": "cmd+alt+shift+s",
+                "command": "workbench.action.tasks.configureTaskRunner",
+                "intellij": "Open Project Structure dialog",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+;",
                 "mac": "cmd+;",
                 "command": "workbench.action.tasks.configureTaskRunner",
-                "intellij": "Open Project Structure dialog"
+                "intellij": "Open Project Structure dialog",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+shift+a",
+                "mac": "cmd+shift+a",
+                "command": "workbench.action.showCommands",
+                "intellij": "Find Action",
+                "when": "(config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "shift+ctrl+a",
                 "mac": "shift+cmd+a",
                 "command": "workbench.action.showCommands",
-                "intellij": "Find Action"
+                "intellij": "Find Action",
+                "when": "(config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "ctrl+tab",
@@ -2037,16 +2583,30 @@
             },
             {
                 "key": "alt+ctrl+enter",
+                "mac": "alt+cmd+enter",
+                "command": "notebook.cell.execute",
+                "when": "(notebookCellListFocused && notebookMissingKernelExtension && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "notebook": "To keep Notebook key bindings"
+            },
+            {
+                "key": "ctrl+enter",
                 "mac": "ctrl+enter",
                 "command": "notebook.cell.execute",
-                "when": "notebookCellListFocused && notebookMissingKernelExtension && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0",
+                "when": "(notebookCellListFocused && notebookMissingKernelExtension && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "notebook": "To keep Notebook key bindings"
             },
             {
                 "key": "alt+ctrl+enter",
+                "mac": "alt+cmd+enter",
+                "command": "notebook.cell.quitEdit",
+                "when": "(inputFocus && notebookEditorFocused && notebookCellType == 'markup') && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "notebook": "To keep Notebook key bindings"
+            },
+            {
+                "key": "ctrl+enter",
                 "mac": "ctrl+enter",
                 "command": "notebook.cell.quitEdit",
-                "when": "inputFocus && notebookEditorFocused && notebookCellType == 'markup'",
+                "when": "(inputFocus && notebookEditorFocused && notebookCellType == 'markup') && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "notebook": "To keep Notebook key bindings"
             },
             {
@@ -2079,9 +2639,16 @@
             },
             {
                 "key": "ctrl+shift+alt+j",
+                "mac": "cmd+shift+alt+j",
+                "command": "editor.action.selectHighlights",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Sublime Text style multiple selections"
+            },
+            {
+                "key": "ctrl+win+g",
                 "mac": "ctrl+cmd+g",
                 "command": "editor.action.selectHighlights",
-                "when": "editorFocus",
+                "when": "(editorFocus) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Sublime Text style multiple selections"
             },
             {
@@ -2147,10 +2714,17 @@
             },
             {
                 "key": "alt+home",
+                "mac": "alt+home",
+                "command": "breadcrumbs.focusAndSelect",
+                "intellij": "Jump to Navigation Bar",
+                "when": "(breadcrumbsPossible && breadcrumbsVisible) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))"
+            },
+            {
+                "key": "ctrl+up",
                 "mac": "cmd+up",
                 "command": "breadcrumbs.focusAndSelect",
                 "intellij": "Jump to Navigation Bar",
-                "when": "breadcrumbsPossible && breadcrumbsVisible"
+                "when": "(breadcrumbsPossible && breadcrumbsVisible) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))"
             },
             {
                 "key": "shift+ctrl+c",
@@ -2164,9 +2738,16 @@
             \*---------------------------------------------------------------*/
             {
                 "key": "shift+f10",
+                "mac": "shift+f10",
+                "command": "go.test.previous",
+                "when": "(editorLangId == go) && (config.intellij-idea-keybindings.keymap == 'windows-linux' || (config.intellij-idea-keybindings.keymap == 'auto' && !isMac))",
+                "intellij": "Go: Test Previous"
+            },
+            {
+                "key": "ctrl+r",
                 "mac": "ctrl+r",
                 "command": "go.test.previous",
-                "when": "editorLangId == go",
+                "when": "(editorLangId == go) && (config.intellij-idea-keybindings.keymap == 'mac' || (config.intellij-idea-keybindings.keymap == 'auto' && isMac))",
                 "intellij": "Go: Test Previous"
             }
         ]
