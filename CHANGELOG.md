@@ -1,6 +1,6 @@
 # Change Log
 
-## Unreleased
+## 2.0.0 (Dec 31, 2026)
 
 * enhancement - Add `intellij-idea-keybindings.keymap` setting (`auto` / `mac` / `windows-linux`, default `auto`) so the macOS keybindings can be used on Windows/Linux and the Windows/Linux keybindings on macOS. `mac` bindings are converted to `key` by mapping `cmd` to `ctrl` (or `win` when `ctrl` is already present, e.g. `ctrl+cmd+g` becomes `ctrl+win+g`), and `key` bindings to `mac` by mapping `ctrl`/`win` to `cmd`. See [#67](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/67)
 
