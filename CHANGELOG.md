@@ -1,12 +1,12 @@
 # Change Log
 
-## Unreleased
+## 1.7.9 (Dec 31, 2026)
 
-* bug fix - Explicitly removed keybindings in IntelliJ XML (e.g. `<action id="QuickChangeScheme" />`) are now converted to removal entries (`-workbench.action.selectTheme`) instead of falling back to the default keybinding. See [#386](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/386)
 * enhancement - Add Next/Previous Project Window keybindings. See [#416](https://github.com/kasecato/vscode-intellij-idea-keybindings/pull/416)
 * Upgrade libraries
 * enhancement - Remap `workbench.action.quickInputBack` to `ctrl+alt+left` (mac: `cmd+[`) when `inQuickOpen`. See [#403](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/403)
 * enhancement - Add `Add to VCS` keybinding (`ctrl+alt+a`, mac: `cmd+alt+a`) mapped to `git.stageAll`. See [#401](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/401)
+* bug fix - Explicitly removed keybindings in IntelliJ XML (e.g. `<action id="QuickChangeScheme" />`) are now converted to removal entries (`-workbench.action.selectTheme`) instead of falling back to the default keybinding. See [#386](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/386)
 
 ## 1.7.8 (Sep 21, 2026)
 

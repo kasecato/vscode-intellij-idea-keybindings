@@ -427,6 +427,7 @@ After the initial compile, the source files will be watched and recompiled when 
 * [@yasuaki640](https://github.com/yasuaki640)
 * [@dhartung](https://github.com/dhartung)
 * [@secret4233](https://github.com/secret4233)
+* [@intellijboy](https://github.com/intellijboy)
 
 ## License
 
