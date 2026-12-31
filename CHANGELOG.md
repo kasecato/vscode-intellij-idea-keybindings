@@ -1,8 +1,10 @@
 # Change Log
 
-## 1.7.9 (Oct 6, 2026)
+## Unreleased
 
 * enhancement - Add Next/Previous Project Window keybindings (ctrl+alt+]/[)
+* Upgrade libraries
+* enhancement - Remap `workbench.action.quickInputBack` to `ctrl+alt+left` (mac: `cmd+[`) when `inQuickOpen`. See [#403](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/403)
 
 ## 1.7.8 (Sep 21, 2026)
 

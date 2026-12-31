@@ -1209,6 +1209,12 @@
             },
             {
                 "key": "ctrl+alt+left",
+                "mac": "cmd+[",
+                "command": "workbench.action.quickInputBack",
+                "when": "inQuickOpen"
+            },
+            {
+                "key": "ctrl+alt+left",
                 "mac": "cmd+alt+left",
                 "command": "workbench.action.navigateBack",
                 "when": "canNavigateBack",
