@@ -165,6 +165,7 @@ ctrl+g | cmd+l | Go to line | ✅
 ctrl+e | cmd+e | Recent files popup | ✅
 ctrl+alt+left | cmd+alt+left | Navigate back | ✅
 N/A | cmd+[ | Navigate back | ✅
+ctrl+alt+left | cmd+[ | Navigate back (in Quick Open) | ✅
 ctrl+alt+right | cmd+alt+right | Navigate forward | ✅
 N/A | cmd+] | Navigate forward | ✅
 ctrl+shift+backspace | cmd+shift+backspace | Navigate to last edit location | ✅
