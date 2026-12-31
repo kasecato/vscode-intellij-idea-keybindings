@@ -1314,6 +1314,13 @@
             },
             
             {
+                "key": "ctrl+alt+a",
+                "mac": "cmd+alt+a",
+                "command": "git.stageAll",
+                "when": "!inDebugMode && !terminalFocus",
+                "intellij": "Add to VCS"
+            },
+            {
                 "key": "ctrl+alt+k",
                 "mac": "cmd+k",
                 "command": "git.commitAll",

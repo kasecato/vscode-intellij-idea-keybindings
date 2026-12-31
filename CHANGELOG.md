@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-* enhancement - Add Next/Previous Project Window keybindings (ctrl+alt+]/[)
+* enhancement - Add Next/Previous Project Window keybindings. See [#416](https://github.com/kasecato/vscode-intellij-idea-keybindings/pull/416)
 * Upgrade libraries
 * enhancement - Remap `workbench.action.quickInputBack` to `ctrl+alt+left` (mac: `cmd+[`) when `inQuickOpen`. See [#403](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/403)
+* enhancement - Add `Add to VCS` keybinding (`ctrl+alt+a`, mac: `cmd+alt+a`) mapped to `git.stageAll`. See [#401](https://github.com/kasecato/vscode-intellij-idea-keybindings/issues/401)
 
 ## 1.7.8 (Sep 21, 2026)
 

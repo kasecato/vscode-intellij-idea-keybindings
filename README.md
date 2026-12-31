@@ -227,6 +227,7 @@ ctrl+alt+p | cmd+alt+p | Introduce Parameter | ✅
 
 Linux, Windows | macOS | Feature | Supported
 ---------------|------|---------|----------
+ctrl+alt+a | cmd+alt+a | Add to VCS | ✅
 ctrl+alt+k | cmd+k | Commit project to VCS | ✅
 ctrl+shift+k | cmd+alt+k | Push commits to VCS | ✅
 ctrl+t | cmd+t | Update project from VCS | ✅
